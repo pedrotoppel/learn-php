@@ -1,17 +1,26 @@
 <?php
 
-    include 'connection.php';
+include 'connection.php';
 
-    $username = $_POST["username"];
-    $email = $_POST["email"];
-    $password = $_POST["password"];
+$username = $_POST["username"];
+$email = $_POST["email"];
+$password = $_POST["password"];
 
-    $sql = "INSERT INTO users (username, email, password) VALUES (?, ?, ?)";
+$sql = "INSERT INTO users (username, email, password) VALUES (?, ?, ?)";
 
-    $stmt = $conn->prepare($sql);
-    $stmt->execute([$username, $email, $password]);
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("sss", $username, $email, $password);
 
-    echo "usuario cadastrado!";
 
-    $conn->close();
+if ($stmt->execute()) {
+    echo "User registered successfully!";
+} else {
+    echo "Error: " . $stmt->error;
+}
+
+echo "usuario cadastrado!";
+
+$stmt->close();
+$conn->close();
+
 ?>
